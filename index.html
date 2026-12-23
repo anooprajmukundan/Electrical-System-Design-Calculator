@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Electrical Design Suite</title>
+<meta name="claude:search" content="Online electrical design calculator suite for Indian practice (IE Rules, IS standards). Covers cable sizing, maximum demand, short-circuit, breaker selection, transformer and DG sizing, earthing, lightning protection, star-delta contactors, power factor correction, conduit, tray, busbar, motor current and steel channel weight. Includes a built-in voice assistant. Looks like an engineering dashboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--tx:#0f1b2d;--mut:#5b6b82;--ac:#d97706;--ac2:#2563eb;--bd:#dbe2ee;--hl:#fff7e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1220;--card:#141d30;--tx:#e8eefb;--mut:#93a4c0;--bd:#25324d;--hl:#2a2210;--ac:#fbbf24;--ac2:#60a5fa;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b1220;--card:#141d30;--tx:#e8eefb;--mut:#93a4c0;--bd:#25324d;--hl:#2a2210;--ac:#fbbf24;--ac2:#60a5fa;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(120deg,#0f2a5c,#1d4ed8 60%,#d97706);color:#fff;padding:18px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:1.3rem}header p{margin:0;opacity:.85;font-size:.85rem}header div{flex:1}
+button{font:inherit;cursor:pointer}
+.tg{background:#ffffff26;color:#fff;border:1px solid #ffffff55;border-radius:8px;padding:6px 12px}
+.wrap{display:flex;gap:16px;padding:16px;max-width:1200px;margin:auto}
+nav{width:230px;flex:none;display:flex;flex-direction:column;gap:6px}
+nav button{text-align:left;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:9px 12px}
+nav button.on{background:var(--ac2);color:#fff;border-color:var(--ac2)}
+main{flex:1;min-width:0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;box-shadow:0 2px 10px #0000000d}
+h2{margin:0 0 4px}.nt{color:var(--mut);font-size:.82rem;margin:6px 0}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+label{display:flex;flex-direction:column;font-size:.78rem;color:var(--mut);gap:3px}
+input,select,textarea{font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);width:100%}
+textarea{grid-column:1/-1}
+.out{border-top:2px dashed var(--bd);padding-top:12px}
+.r{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-bottom:1px solid var(--bd)}
+.r.h{background:var(--hl);border-left:4px solid var(--ac);border-radius:6px;font-size:1.05rem}
+.r b{text-align:right}
+#fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ac);color:#111;border:0;border-radius:30px;padding:12px 18px;font-weight:700;box-shadow:0 4px 16px #0005;z-index:5}
+#chat{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 32px));height:min(520px,70vh);background:var(--card);border:1px solid var(--bd);border-radius:16px;display:none;flex-direction:column;box-shadow:0 8px 30px #0006;z-index:5;overflow:hidden}
+#chat.show{display:flex}
+.ch{background:#0f2a5c;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+.ch button{background:none;border:0;color:#fff;font-size:1.1rem}
+#msgs{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.m{padding:8px 11px;border-radius:12px;max-width:88%;white-space:pre-wrap}
+.m.b{background:var(--bg);border:1px solid var(--bd);align-self:flex-start}.m.u{background:var(--ac2);color:#fff;align-self:flex-end}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 6px}.chips button{font-size:.75rem;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:14px;padding:3px 9px}
+.in{display:flex;gap:6px;padding:8px;border-top:1px solid var(--bd)}.in button{background:var(--ac2);color:#fff;border:0;border-radius:8px;padding:0 14px}
+@media(max-width:760px){.wrap{flex-direction:column}nav{width:auto;flex-direction:row;overflow-x:auto}nav button{white-space:nowrap}}
+</style></head><body>
+<header><div><h1>⚡ Electrical Design Suite</h1><p>Indian practice: IE Rules 2005, IS 732, IS 3043, IS 2309, IS 13947, IS 1554 / 7098</p></div><button class="tg" id="th">🌓 Theme</button></header>
+<div class="wrap"><nav id="nav"></nav><main><div class="card" id="box"></div></main></div>
+<button id="fab">🎙️ Ask Arjun</button>
+<div id="chat"><div class="ch"><b>Arjun · AI Electrical Assistant</b><span><button id="vo" title="Voice on/off">🔊</button><button id="x">✕</button></span></div>
+<div id="msgs"></div><div class="chips" id="chips"></div>
+<div class="in"><input id="q" placeholder="e.g. current of 15 kW motor"><button id="go">Send</button></div></div>
+<script>
+const S=Math.sqrt(3),P=Math.PI,fx=(x,n=2)=>Number.isFinite(+x)?(+x).toFixed(n):'–',sd=(a,x)=>a.find(v=>v>=x)||a[a.length-1];
+const R=(l,v,u='',h)=>`<div class="r${h?' h':''}"><span>${l}</span><b>${v} ${u}</b></div>`,N=t=>`<p class="nt">${t}</p>`;
+const flc=(kw,V,pf,e,ph=3)=>kw*1000/((ph==3?S:1)*V*pf*e);
+const SZ=[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240,300,400],CU=[22,30,40,51,70,94,119,148,180,232,282,328,379,434,514,593,700];
+const rho=m=>m=='Cu'?0.0225:0.0361;
+const BRK=[6,10,16,20,25,32,40,50,63,80,100,125,160,200,250,320,400,500,630,800,1000,1250,1600],FUS=[6,10,16,20,25,32,40,50,63,80,100,125,160,200,250,315,400,500,630],AC3=[9,12,18,25,32,40,50,65,80,95,115,150,185,225,265,330,400,500,630];
+const TR=[25,63,100,160,200,250,315,400,500,630,800,1000,1250,1600,2000,2500],DG=[15,20,25,30,40,50,62.5,75,82.5,100,125,160,200,250,320,380,500,625,750,1010],CAP=[5,7.5,10,12.5,15,20,25,30,40,50,60,75,100,125,150,200,250,300,400,500];
+const yn=[[3,'3-phase'],[1,'1-phase']];
+const C=[
+{i:'🔌',t:'Cable sizing',k:'cable|voltage drop|derat',n:'Indicative XLPE 3-core ratings (IS 7098), 90 °C conductor. Ref. 40 °C air / 30 °C ground. Always confirm with the manufacturer’s data. IE Rules / IS 732 allow about 5 % drop at the farthest point.',
+f:[['ph','Supply',3,yn],['kw','Load (kW)',37],['V','Voltage (V)',415],['pf','Power factor',.85],['eff','Efficiency (motor 0.9, else 1)',.92],['mat','Conductor','Cu',['Cu','Al']],['mth','Installation','air',[['air','Air / tray'],['gnd','Buried']]],['T','Ambient temp (°C)',40],['grp','Grouping factor',1],['L','Length (m)',100],['vdl','Max voltage drop (%)',5],['isc','Fault current (kA, optional)',0],['ft','Fault time (s)',1]],
+r:v=>{const I=flc(v.kw,v.V,v.pf,v.eff,v.ph),kt=Math.sqrt(Math.max(0,90-v.T)/(v.mth=='air'?50:60)),m=(v.mat=='Cu'?1:.78)*(v.mth=='air'?1:.9)*kt*v.grp,am=v.isc*1000*Math.sqrt(v.ft)/(v.mat=='Cu'?143:94);
+const vd=i=>(v.ph==3?S:2)*I*(rho(v.mat)*v.L/SZ[i]*v.pf+8e-5*v.L*Math.sqrt(1-v.pf**2));let pk=-1,bi=-1,bv=-1;
+SZ.forEach((s,i)=>{const a=CU[i]*m>=I,b=vd(i)/v.V*100<=v.vdl,c=s>=am;if(bi<0&&a)bi=i;if(bv<0&&b)bv=i;if(pk<0&&a&&b&&c)pk=i});
+let o=R('Design current',fx(I),'A')+R('Derating (temp × group × material)',fx(m,3));
+if(pk<0)return o+R('Result','No single cable fits','',1)+N('Use parallel runs or higher voltage.');
+const d=vd(pk);return o+R('Selected cable',`${SZ[pk]} mm² ${v.mat} XLPE`,'',1)+R('Derated capacity',fx(CU[pk]*m),'A')+R('Voltage drop',`${fx(d)} V (${fx(d/v.V*100)} %)`)+R('Min by current / by V-drop / by fault',`${SZ[bi]||'–'} / ${SZ[bv]||'–'} / ${fx(am,1)}`,'mm²')}},
+{i:'📊',t:'Load & max demand',k:'load|demand',n:'One load per line: name, kW, quantity, demand factor. MD tariff billing as per IE Rules / state DISCOM.',
+f:[['l','Loads','Lighting,12,1,0.8\nMotors,45,3,0.7\nAir conditioning,30,2,0.8\nSockets,10,1,0.4','t'],['pf','Power factor',.9],['V','Voltage (V)',415],['dv','Diversity factor',1.2],['g','Future growth (%)',15]],
+r:v=>{let c=0,d=0;v.l.split('\n').forEach(x=>{const a=x.split(',');if(a.length>3){const k=+a[1]*+a[2];c+=k;d+=k*+a[3]}});const md=d/v.dv*(1+v.g/100),kva=md/v.pf;
+return R('Connected load',fx(c),'kW')+R('Demand (after DF)',fx(d),'kW')+R('Maximum demand',fx(md),'kW',1)+R('Apparent power',fx(kva),'kVA',1)+R('Incoming current',fx(kva*1000/(S*v.V)),'A')+R('Overall demand factor',fx(d/c*100,1),'%')}},
+{i:'💥',t:'Short-circuit',k:'short|fault',n:'Transformer plus cable impedance, infinite source. Peak uses κ = 1.8 (2.55 × rms).',
+f:[['kva','Transformer (kVA)',1000],['z','Impedance (%)',5],['V','Secondary voltage (V)',415],['L','Cable length (m)',20],['s','Cable size (mm²)',240],['n','Cables in parallel',2],['m','Material','Cu',['Cu','Al']]],
+r:v=>{const zt=v.z/100*v.V**2/(v.kva*1000),Rc=rho(v.m)*v.L/v.s/v.n,Xc=8e-5*v.L/v.n,Z=Math.hypot(Rc,zt+Xc),i1=v.V/(S*zt),i2=v.V/(S*Z);
+return R('Fault at transformer terminals',fx(i1/1000),'kA',1)+R('Fault at cable end',fx(i2/1000),'kA',1)+R('Peak at cable end',fx(2.55*i2/1000),'kA')+R('Transformer rated current',fx(v.kva*1000/(S*v.V)),'A')+R('Total Z at cable end',fx(Z*1000,2),'mΩ')}},
+{i:'🛡️',t:'Breaker / fuse',k:'breaker|mcb|mccb|fuse|protection',n:'Uses IS 13947 / IS 9224 standard ratings. IE Rules require earth-leakage protection (RCCB/ELCB); see Rule 42.',
+f:[['ty','Circuit','f',[['f','Feeder'],['m','Motor'],['t','Transformer']]],['I','Design / FLC current (A)',70],['iz','Cable capacity Iz (A, 0 = skip)',0],['isc','Prospective fault (kA)',25]],
+r:v=>{const k=v.ty=='f'?1:1.25,b=sd(BRK,v.I*k),f=sd(FUS,v.ty=='f'?v.I:v.I*1.25),ik=sd([6,10,16,25,36,50,65,100],v.isc);
+let o=R('Breaker rating In',b,'A',1)+R('Breaking capacity Icu ≥',ik,'kA',1)+R('HRC fuse',f,'A '+(v.ty=='m'?'(aM)':'(gG)'));
+if(v.ty=='m')o+=R('Instant. trip setting',fx(v.I*12,0),'A')+R('Overload relay',`${fx(v.I*.95,1)} – ${fx(v.I*1.05,1)}`,'A');
+if(v.ty=='t')o+=R('Inrush (10–12 × In)',fx(v.I*12,0),'A')+N('Set magnetic trip above inrush.');
+if(v.iz>0)o+=R('Coordination In ≤ Iz',b<=v.iz?'OK':'FAIL – upsize cable','');return o}},
+{i:'🏭',t:'Transformer / DG',k:'transformer|generator|dg|genset',n:'DG starting kVA assumes about 20 % transient dip at 2.5 × alternator rating.',
+f:[['kw','Total load (kW)',300],['pf','Power factor',.85],['g','Growth (%)',20],['ld','Target loading (%)',80],['mk','Largest motor (kW)',55],['mu','Starting method','6',[['6','DOL (6×)'],['3','Soft starter (3×)'],['2','Star-delta (2×)']]],['me','Motor eff × pf',.75]],
+r:v=>{const kva=v.kw/v.pf*(1+v.g/100),T=sd(TR,kva/(v.ld/100)),run=v.kw/v.pf/.8,pk=(v.kw-v.mk)/v.pf+v.mk/v.me*v.mu*v.me/.85*.85,dg=sd(DG,Math.max(run,pk/2.5));
+return R('Design load',fx(kva),'kVA')+R('Transformer',T,'kVA',1)+R('11 kV / LV current',`${fx(T*1000/(S*11000))} / ${fx(T*1000/(S*415),0)}`,'A')+R('Genset (80 % loading)',fx(run),'kVA')+R('Peak starting demand',fx(pk,0),'kVA')+R('DG set selected',dg,'kVA',1)}},
+{i:'🌍',t:'Earthing',k:'earth',n:'Rod: R = ρ/(2πL)·ln(4L/d). Conductor: A = I√t / k (IS 3043; k Cu 143, Al 95, GI steel 52). Typical targets: ≤ 1 Ω substations, ≤ 5 Ω general.',
+f:[['rho','Soil resistivity (Ω·m)',100],['L','Rod length (m)',3],['d','Rod diameter (mm)',20],['n','Number of rods',4],['I','Earth fault current (kA)',25],['t','Fault time (s)',1],['m','Conductor','143',[['143','Copper'],['95','Aluminium'],['52','GI steel']]]],
+r:v=>{const r1=v.rho/(2*P*v.L)*Math.log(4*v.L/(v.d/1000)),rt=v.n>1?r1/(v.n*.85):r1,A=v.I*1000*Math.sqrt(v.t)/v.m;
+return R('Single rod',fx(r1),'Ω')+R('Group of rods',fx(rt),'Ω',1)+R('Meets 1 Ω / 5 Ω',(rt<=1?'Yes':'No')+' / '+(rt<=5?'Yes':'No'))+R('Min conductor area',fx(A,0),'mm²',1)+R('Suggested strip',sd([25*3,25*6,40*6,50*6,50*8,65*10],A)==25*3?'25×3 mm':A<=150?'25×6 mm':A<=240?'40×6 mm':A<=300?'50×6 mm':A<=400?'50×8 mm':'65×10 mm')}},
+{i:'⛈️',t:'Lightning protection',k:'lightning|surge',n:'Risk assessment per IS/IEC 62305 (IS 2309 for older designs). Ng = 0.04 Td^1.25.',
+f:[['L','Length (m)',40],['W','Width (m)',20],['H','Height (m)',15],['td','Thunderstorm days / yr',80],['c','Structure factor C',1]],
+r:v=>{const ng=.04*v.td**1.25,ad=v.L*v.W+6*v.H*(v.L+v.W)+9*P*v.H**2,nd=ng*ad*1e-6,nc=5.5e-3/v.c,E=1-nc/nd,lv=E<=0?'Not required':E>=.98?'I':E>=.95?'II':E>=.9?'III':'IV',sp={I:10,II:10,III:15,IV:20,'Not required':20}[lv],rs={I:20,II:30,III:45,IV:60,'Not required':60}[lv];
+return R('Flash density Ng',fx(ng),'/km²/yr')+R('Strikes per year Nd',fx(nd,4),'',1)+R('Needed efficiency',fx(Math.max(E,0)*100,1),'%')+R('Protection level',lv,'',1)+R('Rolling sphere radius',rs,'m')+R('Down conductors (min 2)',Math.max(2,Math.ceil(2*(v.L+v.W)/sp)),'nos @ ≤ '+sp+' m')}},
+{i:'⚙️',t:'Motor contactors',k:'contactor|star|delta',n:'Star-delta: Main (K1) and delta (K3) carry 0.58 × FLC; star (K2) carries 0.33 × FLC. Choose AC-3 rated contactors.',
+f:[['kw','Motor (kW)',22],['V','Voltage (V)',415],['pf','Power factor',.86],['eff','Efficiency',.92]],
+r:v=>{const I=flc(v.kw,v.V,v.pf,v.eff);return R('Full-load current',fx(I),'A',1)+R('DOL contactor (AC-3)',sd(AC3,I),'A')+R('Star-delta: Main K1',sd(AC3,.58*I),'A',1)+R('Star-delta: Delta K3',sd(AC3,.58*I),'A',1)+R('Star-delta: Star K2',sd(AC3,.33*I),'A',1)+R('Overload relay setting (in delta leg)',fx(.58*I),'A')+R('aM fuse',sd(FUS,I),'A')+R('Starting current star-delta (≈2×)',fx(2*I),'A')+N('Timer setting 5–10 s. Contactor must be rated for the motor kW at AC-3.')}},
+{i:'📈',t:'Power factor correction',k:'capacitor|power factor|kvar|pf',n:'Qc = P(tanφ₁ − tanφ₂). Use detuned reactors where harmonics (VFDs) are present. Select 440 V rated capacitors on 415 V systems.',
+f:[['kw','Load (kW)',200],['p1','Existing PF',.72],['p2','Target PF',.97],['V','Voltage (V)',415]],
+r:v=>{const q=v.kw*(Math.tan(Math.acos(v.p1))-Math.tan(Math.acos(v.p2))),k1=v.kw/v.p1,k2=v.kw/v.p2;
+return R('Capacitor required',fx(q),'kVAr',1)+R('Standard bank',sd(CAP,q),'kVAr',1)+R('Capacitor current',fx(q*1000/(S*v.V)),'A')+R('Capacitance per phase (delta)',fx(q*1e3/(3*2*P*50*v.V**2)*1e6,0),'µF')+R('kVA reduction',`${fx(k1)} → ${fx(k2)}`,'kVA')+R('Current reduction',fx((k1-k2)*1000/(S*v.V)),'A')}},
+{i:'🧱',t:'Conduit, tray, busbar',k:'conduit|tray|busbar',n:'Conduit space factor 40 % (IS 9537). Busbar: Cu 1.2–1.6 A/mm², Al 0.8–1.0 A/mm². Force F = 2×10⁻⁷ ip²/d.',
+f:[['n','No. of cables',6],['od','Cable OD (mm)',18],['sp','Tray spare (%)',25],['ly','Tray layers',1],['I','Busbar current (A)',800],['dn','Current density (A/mm²)',1.2],['isc','Fault level (kA)',25],['t','Fault time (s)',1],['mt','Busbar','143',[['143','Copper'],['94','Aluminium']]],['d','Phase spacing (mm)',100]],
+r:v=>{const ar=v.n*P/4*v.od**2/.4,id={20:17.2,25:22.1,32:29,40:35.5,50:47,63:59,75:71},cd=Object.keys(id).find(k=>P/4*id[k]**2>=ar),tw=sd([50,75,100,150,200,300,400,450,500,600,750,900],Math.ceil(v.n/v.ly)*v.od*(1+v.sp/100)),A=Math.max(v.I/v.dn,v.isc*1000*Math.sqrt(v.t)/v.mt),B=[[20,5],[25,5],[30,5],[40,5],[50,5],[40,10],[50,10],[60,10],[80,10],[100,10]].find(b=>b[0]*b[1]>=A),ip=2.55*v.isc;
+return R('Conduit size (single run)',cd?cd+' mm':'Use tray','',1)+R('Cable tray width',tw,'mm',1)+R('Busbar area needed',fx(A,0),'mm²')+R('Bar per phase',B?B[0]+'×'+B[1]+' mm':Math.ceil(A/1000)+' × 100×10 mm','',1)+R('Short-circuit force',fx(.2*ip**2/(v.d/1000),0),'N/m')}},
+{i:'🔄',t:'3-phase motor current',k:'motor current|flc|hp',n:'I = P / (√3 · V · cosφ · η).',
+f:[['ph','Supply',3,yn],['u','Unit','kW',['kW','HP']],['p','Power',15],['V','Voltage (V)',415],['pf','Power factor',.86],['eff','Efficiency',.9],['sm','Start current (× FLC)',6]],
+r:v=>{const kw=v.u=='HP'?v.p*.7457:v.p,I=flc(kw,v.V,v.pf,v.eff,v.ph);return R('Output',fx(kw),'kW')+R('Full-load current',fx(I),'A',1)+R('Input',fx(kw/v.eff/v.pf),'kVA')+R('DOL starting current',fx(I*v.sm),'A')+R('Star-delta start',fx(I*v.sm/3),'A')+R('Soft starter (≈3×)',fx(I*3),'A')}},
+{i:'🏗️',t:'I / C / T channel weight',k:'weight|channel|beam|ismb|ismc',n:'Steel 7850 kg/m³. Use the preset for standard IS sections, or enter dimensions (fillet allowance included).',
+f:[['ty','Section','I',[['I','I-beam'],['C','C-channel'],['T','T-section']]],['pr','Preset (IS 808)',0,[[0,'— custom —'],[11.5,'ISMB 100'],[14.9,'ISMB 150'],[25.4,'ISMB 200'],[37.3,'ISMB 250'],[44.2,'ISMB 300'],[52.4,'ISMB 350'],[61.6,'ISMB 400'],[72.4,'ISMB 450'],[86.9,'ISMB 500'],[6.8,'ISMC 75'],[9.2,'ISMC 100'],[12.7,'ISMC 125'],[16.4,'ISMC 150'],[22.1,'ISMC 200'],[30.4,'ISMC 250'],[35.8,'ISMC 300']]],['h','Depth (mm)',200],['b','Flange width (mm)',100],['tw','Web thickness (mm)',5.7],['tf','Flange thickness (mm)',10],['fa','Fillet allowance (%)',3],['L','Length (m)',6],['q','Quantity',1]],
+r:v=>{const A=v.ty=='T'?v.b*v.tf+(v.h-v.tf)*v.tw:2*v.b*v.tf+(v.h-2*v.tf)*v.tw,m=v.pr>0?v.pr:A*(1+v.fa/100)*7.85e-3;
+return R('Weight per metre',fx(m),'kg/m',1)+R('Weight per piece',fx(m*v.L),'kg')+R('Total weight',fx(m*v.L*v.q),'kg',1)+R('Total (tonnes)',fx(m*v.L*v.q/1000,3),'t')}}
+];
+const $=s=>document.querySelector(s);let cur=0;
+C.forEach((c,i)=>$('#nav').insertAdjacentHTML('beforeend',`<button data-i="${i}">${c.i} ${c.t}</button>`));
+function open_(i){cur=i;const c=C[i];[...$('#nav').children].forEach((b,j)=>b.classList.toggle('on',i==j));
+$('#box').innerHTML=`<h2>${c.i} ${c.t}</h2>${N(c.n)}<div class="g">${c.f.map(([k,l,d,o])=>`<label>${l}${o==='t'?`<textarea id="f_${k}" rows="5">${d}</textarea>`:o?`<select id="f_${k}">${o.map(x=>{x=Array.isArray(x)?x:[x,x];return `<option value="${x[0]}"${x[0]==d?' selected':''}>${x[1]}</option>`}).join('')}</select>`:`<input id="f_${k}" type="number" step="any" value="${d}">`}</label>`).join('')}</div><div class="out" id="out"></div>`;
+$('#box').oninput=calc;calc()}
+function calc(){const c=C[cur],v={};c.f.forEach(([k,,,o])=>{const e=document.getElementById('f_'+k).value;v[k]=o==='t'?e:(e!==''&&!isNaN(e)?+e:e)});
+try{$('#out').innerHTML=c.r(v)}catch(e){$('#out').innerHTML=N('Check your inputs.')}}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)open_(+b.dataset.i)};
+$('#th').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).colorScheme.includes('dark')||r.dataset.theme=='dark';r.dataset.theme=d?'light':'dark'};
+open_(0);
+/* ---- AI assistant ---- */
+let say=true,voice=null;const synth=window.speechSynthesis;
+function pickV(){if(!synth)return;const v=synth.getVoices().filter(x=>/^en/i.test(x.lang));voice=v.find(x=>/google uk english male|david|daniel|george|james|mark|rishi|alex|male/i.test(x.name))||v.find(x=>/en-IN|en-GB/.test(x.lang))||v[0]}
+if(synth){pickV();synth.onvoiceschanged=pickV}
+function speak(t){if(!say||!synth)return;synth.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[×·]/g,' times ').replace(/\n/g,'. '));if(voice)u.voice=voice;u.lang='en-IN';u.pitch=.8;u.rate=.97;synth.speak(u)}
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function add(t,w){const d=document.createElement('div');d.className='m '+w;d.innerHTML=esc(t);$('#msgs').append(d);$('#msgs').scrollTop=1e9}
+function ai(raw){const q=raw.toLowerCase(),nm=r=>{const m=q.match(r);return m?+m[1]:null};
+const kw0=nm(/(\d+\.?\d*)\s*kw\b/),hp=nm(/(\d+\.?\d*)\s*hp\b/),kva=nm(/(\d+\.?\d*)\s*kva\b/),V=nm(/(\d+\.?\d*)\s*v(?:olts?)?\b/)||415,z=nm(/(\d+\.?\d*)\s*%/),pw=kw0||(hp?hp*.7457:null),pfs=(q.match(/0?\.\d+/g)||[]).map(Number),pf=pfs[0]||.86;
+const go=x=>{const i=C.findIndex(c=>new RegExp(c.k).test(x));if(i>=0)open_(i);return i};
+if(/^(open|go to|take me|show me)/.test(q)){const i=go(q);if(i>=0)return `Opening ${C[i].t} for you.`}
+if(/star|delta|contactor/.test(q)&&pw){const I=flc(pw,V,pf,.92);go('contactor');return `For ${fx(pw,1)} kW at ${V} V, full-load current is about ${fx(I)} A.\nStar-delta: main and delta contactors ${sd(AC3,.58*I)} A each (0.58 × FLC), star contactor ${sd(AC3,.33*I)} A (0.33 × FLC). A DOL contactor would be ${sd(AC3,I)} A AC-3. Set the overload relay to ${fx(.58*I)} A in the delta leg.`}
+if(/current|amp|flc/.test(q)&&pw){const I=flc(pw,V,pf,.9);return `A ${fx(pw,1)} kW three-phase motor at ${V} V, PF ${pf}, efficiency 0.9 draws about ${fx(I)} A (I = P / √3·V·pf·η). DOL starting current is about ${fx(6*I,0)} A.`}
+if(/short|fault/.test(q)&&kva){const zz=z||5;return `A ${kva} kVA transformer at ${zz} % impedance gives a fault level of ${fx(kva/(S*V/1000*zz/100)/1000)} kA at ${V} V, at the transformer terminals with an infinite source. Cable impedance will reduce it downstream.`}
+if(/capacitor|kvar|power factor|pf/.test(q)&&pw&&pfs.length>1){const a=pfs[0],b=pfs[1],qq=pw*(Math.tan(Math.acos(a))-Math.tan(Math.acos(b)));go('capacitor');return `To raise ${fx(pw,0)} kW from PF ${a} to ${b}, you need ${fx(qq)} kVAr. The nearest standard bank is ${sd(CAP,qq)} kVAr.`}
+if(/voltage drop/.test(q)){go('cable');return `Voltage drop for 3-phase is √3·I·L·(R·cosφ + X·sinφ). Keep it within about 5 % overall for power circuits. IE Rules allow ±6 % supply variation at LV. Try the Cable sizing calculator.`}
+if(/cable|derat/.test(q)){go('cable');return `Select cable on three checks: current capacity after derating for temperature and grouping, voltage drop, and short-circuit withstand A ≥ I√t/k. I opened the Cable sizing tab.`}
+if(/earth/.test(q)){go('earth');return `Earth resistance of a rod is ρ/(2πL)·ln(4L/d). Aim for 1 Ω or less at substations and 5 Ω or less for general installations under IS 3043. Earth conductor area is I√t/k.`}
+if(/lightning|surge/.test(q)){go('lightning');return `Lightning protection per IS/IEC 62305 starts with a risk calculation: Nd = Ng × collection area. Compare it with the tolerable frequency to pick the protection level I to IV, then set the rolling sphere radius and down conductor spacing.`}
+if(/breaker|mcb|mccb|fuse|protection/.test(q)){go('breaker');return `Choose breaker rating In ≥ design current and In ≤ cable capacity Iz. Breaking capacity must exceed the prospective fault. For motors use 1.25 × FLC and an instantaneous setting near 12 × FLC, with an aM fuse or motor-rated breaker.`}
+if(/transformer|generator|dg|genset/.test(q)){go('transformer');return `Size a transformer for load kVA plus growth, at about 80 % loading. Size a DG for running kVA at 80 % and also for the largest motor starting kVA. DOL starting is about 6 times the motor rating. Star-delta reduces it to about 2 times.`}
+if(/busbar|conduit|tray/.test(q)){go('conduit');return `Conduit fill is limited to 40 % of internal area (IS 9537). Busbar area comes from current density (Cu 1.2–1.6 A/mm², Al 0.8–1.0) and from fault withstand I√t/k. I opened the tab.`}
+if(/weight|channel|beam|ismb|ismc/.test(q)){go('weight');return `Weight per metre = cross-section area (mm²) × 7.85 × 10⁻³ kg/m. For a T-section the area is b·tf + (h−tf)·tw. I opened the weight calculator. You can also choose an ISMB or ISMC preset.`}
+if(/ie rule|indian electricity|rule/.test(q))return `The Indian Electricity Rules (now the Central Electricity Authority safety regulations 2023 and IE Rules 2005 legacy) require adequate earthing, earth-leakage protection above 5 kW, voltage within about ±6 % at LV, and sound conductor and protective-device selection. Please confirm clause numbers against the current gazette.`;
+if(/hello|hi\b|hey|namaste/.test(q))return `Hello. I am Arjun, your electrical design assistant. Ask me something like “current of 15 kW motor” or “star delta contactor for 22 kW”.`;
+return `I can help with cable sizing, motor current, star-delta contactors, short-circuit levels, breakers, transformer and DG sizing, earthing, lightning, PF correction, busbars and channel weights. Try “short circuit 1000 kVA 5%” or “capacitor for 200 kW from 0.72 to 0.97”.`}
+function send(t){t=(t||$('#q').value).trim();if(!t)return;$('#q').value='';add(t,'u');const a=ai(t);add(a,'b');speak(a)}
+$('#go').onclick=()=>send();$('#q').onkeydown=e=>{if(e.key=='Enter')send()};
+$('#fab').onclick=()=>{$('#chat').classList.toggle('show');if(!$('#msgs').children.length){const g='Hello, I am Arjun. Ask me anything about electrical calculations, and I will work it out with you.';add(g,'b');speak(g)}};
+$('#x').onclick=()=>{$('#chat').classList.remove('show');synth&&synth.cancel()};
+$('#vo').onclick=e=>{say=!say;e.target.textContent=say?'🔊':'🔇';if(!say&&synth)synth.cancel()};
+['Current of 15 kW motor','Star delta contactor for 22 kW','Short circuit 1000 kVA 5%','Voltage drop limit'].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>send(t);$('#chips').append(b)});
+</script></body></html>
